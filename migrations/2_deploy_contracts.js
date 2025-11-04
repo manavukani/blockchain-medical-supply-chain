@@ -1,5 +1,5 @@
-const SupplyChain = artifacts.require("SupplyChain");
+const PharmaTrace = artifacts.require("PharmaTrace");
 
 module.exports = function (deployer) {
-    deployer.deploy(SupplyChain);
+    deployer.deploy(PharmaTrace);
 };
