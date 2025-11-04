@@ -65,10 +65,7 @@ function Supply() {
       </div>
     );
   }
-  const redirect_to_home = () => {
-    history.push("/");
-  };
-  const handlerChangeID = (event) => {
+    const handlerChangeID = (event) => {
     setID(event.target.value);
   };
   const handlerSubmitRMSsupply = async (event) => {
@@ -138,49 +135,36 @@ function Supply() {
   };
   return (
     <div>
-      <span>
-        <b>Current Account Address:</b> {currentaccount}
-      </span>
-      <span
-        onClick={redirect_to_home}
-        className="btn btn-outline-danger btn-sm"
-      >
-        {" "}
-        HOME
-      </span>
-      <h6>
-        <b>Pharma Supply Chain Flow:</b>
-      </h6>
-      <p>
-        Drug Batch Order -&gt; Ingredient Supplier -&gt; Pharmaceutical Lab -&gt;
-        Wholesaler -&gt; Pharmacy -&gt; Patient
-      </p>
-      <table className="table table-sm table-dark">
+      <div className="account-info"><b>Current Account:</b> {currentaccount}</div>
+
+      <h5>Live Batch Status</h5>
+      <table className="table">
         <thead>
           <tr>
             <th scope="col">Batch ID</th>
             <th scope="col">Drug Name</th>
-            <th scope="col">Batch Description</th>
-            <th scope="col">Current Processing Stage</th>
+            <th scope="col">Description</th>
+            <th scope="col">Current Stage</th>
           </tr>
         </thead>
         <tbody>
-          {Object.keys(MED).map(function (key) {
-            return (
-              <tr key={key}>
-                <td>{MED[key].batchId}</td>
-                <td>{MED[key].drugName}</td>
-                <td>{MED[key].batchDescription}</td>
-                <td>{MedStage[key]}</td>
-              </tr>
-            );
-          })}
+          {Object.keys(MED).map(key => (
+            <tr key={key}>
+              <td>{MED[key].batchId}</td>
+              <td>{MED[key].drugName}</td>
+              <td>{MED[key].batchDescription}</td>
+              <td>{MedStage[key]}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
-      <h5>
-        <b>Step 1: Supply Raw Materials</b>(Only a registered Ingredient Supplier can perform this step):-
-      </h5>
-      <form onSubmit={handlerSubmitRMSsupply}>
+
+      <hr />
+
+      <h5>Process Batch</h5>
+      <p>Enter a Batch ID and select the action to move it to the next stage.</p>
+
+      <form onSubmit={e => e.preventDefault()} className="d-flex flex-column gap-3">
         <input
           className="form-control-sm"
           type="text"
@@ -188,98 +172,14 @@ function Supply() {
           placeholder="Enter Batch ID"
           required
         />
-        <button
-          className="btn btn-outline-success btn-sm"
-          onSubmit={handlerSubmitRMSsupply}
-        >
-          Supply
-        </button>
+        <div>
+          <button onClick={handlerSubmitRMSsupply} className="btn btn-outline-primary btn-sm">Supply Ingredients</button>
+          <button onClick={handlerSubmitManufacturing} className="btn btn-outline-primary btn-sm">Manufacture</button>
+          <button onClick={handlerSubmitDistribute} className="btn btn-outline-primary btn-sm">Distribute</button>
+          <button onClick={handlerSubmitRetail} className="btn btn-outline-primary btn-sm">Retail</button>
+          <button onClick={handlerSubmitSold} className="btn btn-outline-danger btn-sm">Dispense</button>
+        </div>
       </form>
-      <hr />
-      <br />
-      <h5>
-        <b>Step 2: Manufacture</b>(Only a registered Pharmaceutical Lab can perform
-        this step):-
-      </h5>
-      <form onSubmit={handlerSubmitManufacturing}>
-        <input
-          className="form-control-sm"
-          type="text"
-          onChange={handlerChangeID}
-          placeholder="Enter Batch ID"
-          required
-        />
-        <button
-          className="btn btn-outline-success btn-sm"
-          onSubmit={handlerSubmitManufacturing}
-        >
-          Manufacture
-        </button>
-      </form>
-      <hr />
-      <br />
-      <h5>
-        <b>Step 3: Distribute</b>(Only a registered Wholesaler can perform this
-        step):-
-      </h5>
-      <form onSubmit={handlerSubmitDistribute}>
-        <input
-          className="form-control-sm"
-          type="text"
-          onChange={handlerChangeID}
-          placeholder="Enter Goods ID"
-          required
-        />
-        <button
-          className="btn btn-outline-success btn-sm"
-          onSubmit={handlerSubmitDistribute}
-        >
-          Distribute
-        </button>
-      </form>
-      <hr />
-      <br />
-      <h5>
-        <b>Step 4: Retail</b>(Only a registered Pharmacy can perform this
-        step):-
-      </h5>
-      <form onSubmit={handlerSubmitRetail}>
-        <input
-          className="form-control-sm"
-          type="text"
-          onChange={handlerChangeID}
-          placeholder="Enter Goods ID"
-          required
-        />
-        <button
-          className="btn btn-outline-success btn-sm"
-          onSubmit={handlerSubmitRetail}
-        >
-          Retail
-        </button>
-      </form>
-      <hr />
-      <br />
-      <h5>
-        <b>Step 5: Mark as dispensed</b>(Only a registered Pharmacy can perform this
-        step):-
-      </h5>
-      <form onSubmit={handlerSubmitSold}>
-        <input
-          className="form-control-sm"
-          type="text"
-          onChange={handlerChangeID}
-          placeholder="Enter Goods ID"
-          required
-        />
-        <button
-          className="btn btn-outline-success btn-sm"
-          onSubmit={handlerSubmitSold}
-        >
-          Sold
-        </button>
-      </form>
-      <hr />
     </div>
   );
 }

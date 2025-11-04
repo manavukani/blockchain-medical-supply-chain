@@ -67,10 +67,7 @@ function AddMed() {
       </div>
     );
   }
-  const redirect_to_home = () => {
-    history.push("/");
-  };
-  const handlerChangeNameMED = (event) => {
+    const handlerChangeNameMED = (event) => {
     setMedName(event.target.value);
   };
   const handlerChangeDesMED = (event) => {
@@ -92,66 +89,59 @@ function AddMed() {
   };
   return (
     <div>
-      <span>
-        <b>Current Account Address:</b> {currentaccount}
-      </span>
-      <span
-        onClick={redirect_to_home}
-        className="btn btn-outline-danger btn-sm"
-      >
-        {" "}
-        HOME
-      </span>
-      <br />
-      <h5>Add Drug Batch Order:</h5>
-      <form onSubmit={handlerSubmitMED}>
-        <input
-          className="form-control-sm"
-          type="text"
-          onChange={handlerChangeNameMED}
-          placeholder="Drug Name"
-          required
-        />
-        <input
-          className="form-control-sm"
-          type="text"
-          onChange={handlerChangeDesMED}
-          placeholder="Batch Description"
-          required
-        />
-        <button
-          className="btn btn-outline-success btn-sm"
-          onSubmit={handlerSubmitMED}
-        >
-          Order
-        </button>
-      </form>
-      <br />
-      <h5>Ordered Drug Batches:</h5>
-      <table className="table table-bordered">
-        <thead>
-          <tr>
-            <th scope="col">Batch ID</th>
-            <th scope="col">Drug Name</th>
-            <th scope="col">Batch Description</th>
-            <th scope="col">Current Stage</th>
-          </tr>
-        </thead>
-        <tbody>
-          {Object.keys(MED).map(function (key) {
-            return (
-              <tr key={key}>
-                <td>{MED[key].batchId}</td>
-                <td>{MED[key].drugName}</td>
-                <td>{MED[key].batchDescription}</td>
-                <td>{MedStage[key]}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+        <div className="account-info"><b>Current Account:</b> {currentaccount}</div>
+        
+        <h5>Order a New Drug Batch</h5>
+        <form onSubmit={handlerSubmitMED}>
+            <input
+                className="form-control-sm"
+                type="text"
+                onChange={handlerChangeNameMED}
+                placeholder="Drug Name"
+                required
+            />
+            <input
+                className="form-control-sm"
+                type="text"
+                onChange={handlerChangeDesMED}
+                placeholder="Batch Description"
+                required
+            />
+            <button
+                className="btn btn-primary btn-sm"
+                type="submit"
+            >
+                Order Batch
+            </button>
+        </form>
+
+        <hr />
+
+        <h5>Existing Drug Batches</h5>
+        <table className="table">
+            <thead>
+                <tr>
+                    <th scope="col">Batch ID</th>
+                    <th scope="col">Drug Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Current Stage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {Object.keys(MED).map(function (key) {
+                    return (
+                        <tr key={key}>
+                            <td>{MED[key].batchId}</td>
+                            <td>{MED[key].drugName}</td>
+                            <td>{MED[key].batchDescription}</td>
+                            <td>{MedStage[key]}</td>
+                        </tr>
+                    );
+                })}
+            </tbody>
+        </table>
     </div>
-  );
+);
 }
 
 export default AddMed;

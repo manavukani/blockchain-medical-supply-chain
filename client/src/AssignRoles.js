@@ -92,10 +92,7 @@ function AssignRoles() {
         )
 
     }
-    const redirect_to_home = () => {
-        history.push('/')
-    }
-    const handlerChangeAddressRMS = (event) => {
+        const handlerChangeAddressRMS = (event) => {
         setRMSaddress(event.target.value);
     }
     const handlerChangePlaceRMS = (event) => {
@@ -184,126 +181,131 @@ function AssignRoles() {
 
     return (
         <div>
-            <span><b>Current Account Address:</b> {currentaccount}</span>
-            <span onClick={redirect_to_home} className="btn btn-outline-danger btn-sm">HOME</span>
-            <h4>Ingredient Suppliers:</h4>
+            <div className="account-info"><b>Current Account:</b> {currentaccount}</div>
+
+            {/* Ingredient Suppliers */}
+            <h5>Register Ingredient Supplier</h5>
             <form onSubmit={handlerSubmitRMS}>
                 <input className="form-control-sm" type="text" onChange={handlerChangeAddressRMS} placeholder="Ethereum Address" required />
-                <input className="form-control-sm" type="text" onChange={handlerChangeNameRMS} placeholder="Ingredient Supplier Name" required />
-                <input className="form-control-sm" type="text" onChange={handlerChangePlaceRMS} placeholder="Based In" required />
-                <button className="btn btn-outline-success btn-sm" onSubmit={handlerSubmitRMS}>Register</button>
+                <input className="form-control-sm" type="text" onChange={handlerChangeNameRMS} placeholder="Supplier Name" required />
+                <input className="form-control-sm" type="text" onChange={handlerChangePlaceRMS} placeholder="Location" required />
+                <button className="btn btn-primary btn-sm" type="submit">Register</button>
             </form>
-            <table className="table table-sm">
+            <table className="table">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
                         <th scope="col">Name</th>
-                        <th scope="col">Place</th>
-                        <th scope="col">Ethereum Address</th>
+                        <th scope="col">Location</th>
+                        <th scope="col">Address</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {Object.keys(RMS).map(function (key) {
-                        return (
-                            <tr key={key}>
-                                <td>{RMS[key].id}</td>
-                                <td>{RMS[key].name}</td>
-                                <td>{RMS[key].place}</td>
-                                <td>{RMS[key].addr}</td>
-                            </tr>
-                        )
-                    })}
+                    {Object.keys(RMS).map(key => (
+                        <tr key={key}>
+                            <td>{RMS[key].id}</td>
+                            <td>{RMS[key].name}</td>
+                            <td>{RMS[key].place}</td>
+                            <td>{RMS[key].addr}</td>
+                        </tr>
+                    ))}
                 </tbody>
             </table>
-            <h4>Pharmaceutical Labs:</h4>
+
+            <hr />
+
+            {/* Pharmaceutical Labs */}
+            <h5>Register Pharmaceutical Lab</h5>
             <form onSubmit={handlerSubmitMAN}>
                 <input className="form-control-sm" type="text" onChange={handlerChangeAddressMAN} placeholder="Ethereum Address" required />
-                <input className="form-control-sm" type="text" onChange={handlerChangeNameMAN} placeholder="Pharmaceutical Lab Name" required />
-                <input className="form-control-sm" type="text" onChange={handlerChangePlaceMAN} placeholder="Based In" required />
-                <button className="btn btn-outline-success btn-sm" onSubmit={handlerSubmitMAN}>Register</button>
+                <input className="form-control-sm" type="text" onChange={handlerChangeNameMAN} placeholder="Lab Name" required />
+                <input className="form-control-sm" type="text" onChange={handlerChangePlaceMAN} placeholder="Location" required />
+                <button className="btn btn-primary btn-sm" type="submit">Register</button>
             </form>
-            <table className="table table-sm">
+            <table className="table">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
                         <th scope="col">Name</th>
-                        <th scope="col">Place</th>
-                        <th scope="col">Ethereum Address</th>
+                        <th scope="col">Location</th>
+                        <th scope="col">Address</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {Object.keys(MAN).map(function (key) {
-                        return (
-                            <tr key={key}>
-                                <td>{MAN[key].id}</td>
-                                <td>{MAN[key].name}</td>
-                                <td>{MAN[key].place}</td>
-                                <td>{MAN[key].addr}</td>
-                            </tr>
-                        )
-                    })}
+                    {Object.keys(MAN).map(key => (
+                        <tr key={key}>
+                            <td>{MAN[key].id}</td>
+                            <td>{MAN[key].name}</td>
+                            <td>{MAN[key].place}</td>
+                            <td>{MAN[key].addr}</td>
+                        </tr>
+                    ))}
                 </tbody>
             </table>
-            <h4>Wholesalers:</h4>
+
+            <hr />
+
+            {/* Wholesalers */}
+            <h5>Register Wholesaler</h5>
             <form onSubmit={handlerSubmitDIS}>
                 <input className="form-control-sm" type="text" onChange={handlerChangeAddressDIS} placeholder="Ethereum Address" required />
                 <input className="form-control-sm" type="text" onChange={handlerChangeNameDIS} placeholder="Wholesaler Name" required />
-                <input className="form-control-sm" type="text" onChange={handlerChangePlaceDIS} placeholder="Based In" required />
-                <button className="btn btn-outline-success btn-sm" onSubmit={handlerSubmitDIS}>Register</button>
+                <input className="form-control-sm" type="text" onChange={handlerChangePlaceDIS} placeholder="Location" required />
+                <button className="btn btn-primary btn-sm" type="submit">Register</button>
             </form>
-            <table className="table table-sm">
+            <table className="table">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
                         <th scope="col">Name</th>
-                        <th scope="col">Place</th>
-                        <th scope="col">Ethereum Address</th>
+                        <th scope="col">Location</th>
+                        <th scope="col">Address</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {Object.keys(DIS).map(function (key) {
-                        return (
-                            <tr key={key}>
-                                <td>{DIS[key].id}</td>
-                                <td>{DIS[key].name}</td>
-                                <td>{DIS[key].place}</td>
-                                <td>{DIS[key].addr}</td>
-                            </tr>
-                        )
-                    })}
+                    {Object.keys(DIS).map(key => (
+                        <tr key={key}>
+                            <td>{DIS[key].id}</td>
+                            <td>{DIS[key].name}</td>
+                            <td>{DIS[key].place}</td>
+                            <td>{DIS[key].addr}</td>
+                        </tr>
+                    ))}
                 </tbody>
             </table>
-            <h4>Pharmacies:</h4>
+
+            <hr />
+
+            {/* Pharmacies */}
+            <h5>Register Pharmacy</h5>
             <form onSubmit={handlerSubmitRET}>
                 <input className="form-control-sm" type="text" onChange={handlerChangeAddressRET} placeholder="Ethereum Address" required />
                 <input className="form-control-sm" type="text" onChange={handlerChangeNameRET} placeholder="Pharmacy Name" required />
-                <input className="form-control-sm" type="text" onChange={handlerChangePlaceRET} placeholder="Based In" required />
-                <button className="btn btn-outline-success btn-sm" onSubmit={handlerSubmitRET}>Register</button>
+                <input className="form-control-sm" type="text" onChange={handlerChangePlaceRET} placeholder="Location" required />
+                <button className="btn btn-primary btn-sm" type="submit">Register</button>
             </form>
-            <table className="table table-sm">
+            <table className="table">
                 <thead>
                     <tr>
                         <th scope="col">ID</th>
                         <th scope="col">Name</th>
-                        <th scope="col">Place</th>
-                        <th scope="col">Ethereum Address</th>
+                        <th scope="col">Location</th>
+                        <th scope="col">Address</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {Object.keys(RET).map(function (key) {
-                        return (
-                            <tr key={key}>
-                                <td>{RET[key].id}</td>
-                                <td>{RET[key].name}</td>
-                                <td>{RET[key].place}</td>
-                                <td>{RET[key].addr}</td>
-                            </tr>
-                        )
-                    })}
+                    {Object.keys(RET).map(key => (
+                        <tr key={key}>
+                            <td>{RET[key].id}</td>
+                            <td>{RET[key].name}</td>
+                            <td>{RET[key].place}</td>
+                            <td>{RET[key].addr}</td>
+                        </tr>
+                    ))}
                 </tbody>
             </table>
         </div>
-    )
+    );
 }
 
 export default AssignRoles

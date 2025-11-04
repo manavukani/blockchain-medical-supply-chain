@@ -101,126 +101,27 @@ function Track() {
   }
   if (TrackTillSold) {
     return (
-      <div className="container-xl">
-        <article className="col-4">
-          <h3>
-            <b>
-              <u>Drug Batch:</u>
-            </b>
-          </h3>
-          <span>
-            <b>Batch ID: </b>
-            {MED[ID].batchId}
-          </span>
-          <br />
-          <span>
-            <b>Name:</b> {MED[ID].drugName}
-          </span>
-          <br />
-          <span>
-            <b>Description: </b>
-            {MED[ID].batchDescription}
-          </span>
-          <br />
-          <span>
-            <b>Current stage: </b>
-            {MedStage[ID]}
-          </span>
+      <div>
+        <article>
+          <h5>Batch Details (ID: {MED[ID].batchId})</h5>
+          <p><b>Drug Name:</b> {MED[ID].drugName}</p>
+          <p><b>Description:</b> {MED[ID].batchDescription}</p>
+          <p><b>Current Stage:</b> {MedStage[ID]}</p>
         </article>
         <hr />
-        <br />
-        <section className="row">
-          <article className="col-3">
-            <h4>
-              <u>Raw Materials Supplied by:</u>
-            </h4>
-            <p>
-              <b>Supplier ID: </b>
-              {RMS[MED[ID].supplierId].id}
-            </p>
-            <p>
-              <b>Name:</b> {RMS[MED[ID].supplierId].name}
-            </p>
-            <p>
-              <b>Place: </b>
-              {RMS[MED[ID].supplierId].place}
-            </p>
-          </article>
+        <h5>Ownership Trail</h5>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <p><b>Supplied by:</b> {RMS[MED[ID].supplierId].name} ({RMS[MED[ID].supplierId].place})</p>
           <span>&#10132;</span>
-          <article className="col-3">
-            <h4>
-              <u>Manufactured by:</u>
-            </h4>
-            <p>
-              <b>Manufacturer ID: </b>
-              {MAN[MED[ID].labId].id}
-            </p>
-            <p>
-              <b>Name:</b> {MAN[MED[ID].labId].name}
-            </p>
-            <p>
-              <b>Place: </b>
-              {MAN[MED[ID].labId].place}
-            </p>
-          </article>
+          <p><b>Manufactured by:</b> {MAN[MED[ID].labId].name} ({MAN[MED[ID].labId].place})</p>
           <span>&#10132;</span>
-          <article className="col-3">
-            <h4>
-              <u>Distributed by:</u>
-            </h4>
-            <p>
-              <b>Distributor ID: </b>
-              {DIS[MED[ID].wholesalerId].id}
-            </p>
-            <p>
-              <b>Name:</b> {DIS[MED[ID].wholesalerId].name}
-            </p>
-            <p>
-              <b>Place: </b>
-              {DIS[MED[ID].wholesalerId].place}
-            </p>
-          </article>
+          <p><b>Distributed by:</b> {DIS[MED[ID].wholesalerId].name} ({DIS[MED[ID].wholesalerId].place})</p>
           <span>&#10132;</span>
-          <article className="col-3">
-            <h4>
-              <u>Retailed by:</u>
-            </h4>
-            <p>
-              <b>Retailer ID: </b>
-              {RET[MED[ID].pharmacyId].id}
-            </p>
-            <p>
-              <b>Name:</b> {RET[MED[ID].pharmacyId].name}
-            </p>
-            <p>
-              <b>Place: </b>
-              {RET[MED[ID].pharmacyId].place}
-            </p>
-          </article>
+          <p><b>Retailed by:</b> {RET[MED[ID].pharmacyId].name} ({RET[MED[ID].pharmacyId].place})</p>
           <span>&#10132;</span>
-          <article className="col-3">
-            <h4>
-              <u>Sold</u>
-            </h4>
-          </article>
-        </section>
-        <button
-          onClick={() => {
-            showTrackTillSold(false);
-          }}
-          className="btn btn-outline-success btn-sm"
-        >
-          Track Another Item
-        </button>
-        <span
-          onClick={() => {
-            history.push("/");
-          }}
-          className="btn btn-outline-danger btn-sm"
-        >
-          {" "}
-          HOME
-        </span>
+          <p><b>Dispensed</b></p>
+        </div>
+        <button onClick={() => showTrackTillSold(false)} className="btn btn-outline-primary btn-sm">Track Another Batch</button>
       </div>
     );
   }
@@ -661,10 +562,7 @@ function Track() {
   const handlerChangeID = (event) => {
     setID(event.target.value);
   };
-  const redirect_to_home = () => {
-    history.push("/");
-  };
-  const handlerSubmit = async (event) => {
+    const handlerSubmit = async (event) => {
     event.preventDefault();
     var ctr = await SupplyChain.methods.batchCtr().call();
     if (!(ID > 0 && ID <= ctr)) alert("Invalid Batch ID!!!");
@@ -685,40 +583,9 @@ function Track() {
 
   return (
     <div>
-      <span>
-        <b>Current Account Address:</b> {currentaccount}
-      </span>
-      <span
-        onClick={redirect_to_home}
-        className="btn btn-outline-danger btn-sm"
-      >
-        {" "}
-        HOME
-      </span>
-      <table className="table table-sm table-bordered">
-        <thead>
-          <tr>
-            <th scope="col">Batch ID</th>
-            <th scope="col">Drug Name</th>
-            <th scope="col">Batch Description</th>
-            <th scope="col">Current Processing Stage</th>
-          </tr>
-        </thead>
-        <tbody>
-          {Object.keys(MED).map(function (key) {
-            return (
-              <tr key={key}>
-                <td>{MED[key].batchId}</td>
-                <td>{MED[key].drugName}</td>
-                <td>{MED[key].batchDescription}</td>
-                <td>{MedStage[key]}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <h5>Enter Batch ID to Track it</h5>
+      <div className="account-info"><b>Current Account:</b> {currentaccount}</div>
 
+      <h5>Track a Drug Batch</h5>
       <form onSubmit={handlerSubmit}>
         <input
           className="form-control-sm"
@@ -727,13 +594,32 @@ function Track() {
           placeholder="Enter Batch ID"
           required
         />
-        <button
-          className="btn btn-outline-success btn-sm"
-          onSubmit={handlerSubmit}
-        >
-          Track
-        </button>
+        <button type="submit" className="btn btn-primary btn-sm">Track</button>
       </form>
+
+      <hr />
+
+      <h5>Live Batch Overview</h5>
+      <table className="table">
+        <thead>
+          <tr>
+            <th scope="col">Batch ID</th>
+            <th scope="col">Drug Name</th>
+            <th scope="col">Description</th>
+            <th scope="col">Current Stage</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.keys(MED).map(key => (
+            <tr key={key}>
+              <td>{MED[key].batchId}</td>
+              <td>{MED[key].drugName}</td>
+              <td>{MED[key].batchDescription}</td>
+              <td>{MedStage[key]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
