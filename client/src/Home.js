@@ -17,15 +17,15 @@ function Home() {
   };
   return (
     <div>
-      <h3>Supply Chain Flow :- </h3>
+      <h3>Pharma Supply Chain Flow :- </h3>
       <br />
       <h6>
         (Note: Here <u>Owner</u> is the person who deployed the smart contract
         on the blockchain)
       </h6>
       <h5>
-        Step 1: Owner Should Register Raw material suppliers ,Manufacturers,
-        Distributors and Retailers
+        Step 1: Owner should register Ingredient Suppliers, Pharmaceutical Labs,
+        Wholesalers and Pharmacies
       </h5>
       <h6>(Note: This is a one time step. Skip to step 2 if already done)</h6>
       <button
@@ -35,15 +35,15 @@ function Home() {
         Register
       </button>
       <br />
-      <h5>Step 2: Owner should order goods</h5>
+      <h5>Step 2: Owner should create a drug batch order</h5>
       <button
         onClick={redirect_to_addmed}
         className="btn btn-outline-primary btn-sm"
       >
-        Order Goods
+        Order Drug Batch
       </button>
       <br />
-      <h5>Step 3: Control Supply Chain</h5>
+      <h5>Step 3: Control Pharma Supply Chain</h5>
       <button
         onClick={redirect_to_supply}
         className="btn btn-outline-primary btn-sm"
@@ -54,13 +54,13 @@ function Home() {
       <hr />
       <br />
       <h5>
-        <b>Track</b> the goods:
+        <b>Track</b> the drug batches:
       </h5>
       <button
         onClick={redirect_to_track}
         className="btn btn-outline-primary btn-sm"
       >
-        Track Goods
+        Track Drug Batches
       </button>
     </div>
   );

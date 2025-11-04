@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Web3 from "web3";
-import SupplyChainABI from "./artifacts/SupplyChain.json"
+import PharmaTraceABI from "./artifacts/PharmaTrace.json"
 import { useHistory } from "react-router-dom"
 
 function AssignRoles() {
@@ -49,33 +49,33 @@ function AssignRoles() {
         const account = accounts[0];
         setCurrentaccount(account);
         const networkId = await web3.eth.net.getId();
-        const networkData = SupplyChainABI.networks[networkId];
+        const networkData = PharmaTraceABI.networks[networkId];
         if (networkData) {
-            const supplychain = new web3.eth.Contract(SupplyChainABI.abi, networkData.address);
+            const supplychain = new web3.eth.Contract(PharmaTraceABI.abi, networkData.address);
             setSupplyChain(supplychain);
             var i;
-            const rmsCtr = await supplychain.methods.rmsCtr().call();
+            const rmsCtr = await supplychain.methods.supplierCtr().call();
             const rms = {};
             for (i = 0; i < rmsCtr; i++) {
-                rms[i] = await supplychain.methods.RMS(i + 1).call();
+                rms[i] = await supplychain.methods.Suppliers(i + 1).call();
             }
             setRMS(rms);
-            const manCtr = await supplychain.methods.manCtr().call();
+            const manCtr = await supplychain.methods.labCtr().call();
             const man = {};
             for (i = 0; i < manCtr; i++) {
-                man[i] = await supplychain.methods.MAN(i + 1).call();
+                man[i] = await supplychain.methods.Labs(i + 1).call();
             }
             setMAN(man);
-            const disCtr = await supplychain.methods.disCtr().call();
+            const disCtr = await supplychain.methods.wholesalerCtr().call();
             const dis = {};
             for (i = 0; i < disCtr; i++) {
-                dis[i] = await supplychain.methods.DIS(i + 1).call();
+                dis[i] = await supplychain.methods.Wholesalers(i + 1).call();
             }
             setDIS(dis);
-            const retCtr = await supplychain.methods.retCtr().call();
+            const retCtr = await supplychain.methods.pharmacyCtr().call();
             const ret = {};
             for (i = 0; i < retCtr; i++) {
-                ret[i] = await supplychain.methods.RET(i + 1).call();
+                ret[i] = await supplychain.methods.Pharmacies(i + 1).call();
             }
             setRET(ret);
             setloader(false);
@@ -134,7 +134,7 @@ function AssignRoles() {
     const handlerSubmitRMS = async (event) => {
         event.preventDefault();
         try {
-            var reciept = await SupplyChain.methods.addRMS(RMSaddress, RMSname, RMSplace).send({ from: currentaccount });
+            var reciept = await SupplyChain.methods.addIngredientSupplier(RMSaddress, RMSname, RMSplace).send({ from: currentaccount });
             if (reciept) {
                 loadBlockchaindata();
             }
@@ -146,7 +146,7 @@ function AssignRoles() {
     const handlerSubmitMAN = async (event) => {
         event.preventDefault();
         try {
-            var reciept = await SupplyChain.methods.addManufacturer(MANaddress, MANname, MANplace).send({ from: currentaccount });
+            var reciept = await SupplyChain.methods.addPharmaceuticalLab(MANaddress, MANname, MANplace).send({ from: currentaccount });
             if (reciept) {
                 loadBlockchaindata();
             }
@@ -158,7 +158,7 @@ function AssignRoles() {
     const handlerSubmitDIS = async (event) => {
         event.preventDefault();
         try {
-            var reciept = await SupplyChain.methods.addDistributor(DISaddress, DISname, DISplace).send({ from: currentaccount });
+            var reciept = await SupplyChain.methods.addWholesaler(DISaddress, DISname, DISplace).send({ from: currentaccount });
             if (reciept) {
                 loadBlockchaindata();
             }
@@ -170,7 +170,7 @@ function AssignRoles() {
     const handlerSubmitRET = async (event) => {
         event.preventDefault();
         try {
-            var reciept = await SupplyChain.methods.addRetailer(RETaddress, RETname, RETplace).send({ from: currentaccount });
+            var reciept = await SupplyChain.methods.addPharmacy(RETaddress, RETname, RETplace).send({ from: currentaccount });
             if (reciept) {
                 loadBlockchaindata();
             }
@@ -186,10 +186,10 @@ function AssignRoles() {
         <div>
             <span><b>Current Account Address:</b> {currentaccount}</span>
             <span onClick={redirect_to_home} className="btn btn-outline-danger btn-sm">HOME</span>
-            <h4>Raw Material Suppliers:</h4>
+            <h4>Ingredient Suppliers:</h4>
             <form onSubmit={handlerSubmitRMS}>
                 <input className="form-control-sm" type="text" onChange={handlerChangeAddressRMS} placeholder="Ethereum Address" required />
-                <input className="form-control-sm" type="text" onChange={handlerChangeNameRMS} placeholder="Raw Material Supplier Name" required />
+                <input className="form-control-sm" type="text" onChange={handlerChangeNameRMS} placeholder="Ingredient Supplier Name" required />
                 <input className="form-control-sm" type="text" onChange={handlerChangePlaceRMS} placeholder="Based In" required />
                 <button className="btn btn-outline-success btn-sm" onSubmit={handlerSubmitRMS}>Register</button>
             </form>
@@ -215,10 +215,10 @@ function AssignRoles() {
                     })}
                 </tbody>
             </table>
-            <h4>Manufacturers:</h4>
+            <h4>Pharmaceutical Labs:</h4>
             <form onSubmit={handlerSubmitMAN}>
                 <input className="form-control-sm" type="text" onChange={handlerChangeAddressMAN} placeholder="Ethereum Address" required />
-                <input className="form-control-sm" type="text" onChange={handlerChangeNameMAN} placeholder="Manufacturer Name" required />
+                <input className="form-control-sm" type="text" onChange={handlerChangeNameMAN} placeholder="Pharmaceutical Lab Name" required />
                 <input className="form-control-sm" type="text" onChange={handlerChangePlaceMAN} placeholder="Based In" required />
                 <button className="btn btn-outline-success btn-sm" onSubmit={handlerSubmitMAN}>Register</button>
             </form>
@@ -244,10 +244,10 @@ function AssignRoles() {
                     })}
                 </tbody>
             </table>
-            <h4>Distributors:</h4>
+            <h4>Wholesalers:</h4>
             <form onSubmit={handlerSubmitDIS}>
                 <input className="form-control-sm" type="text" onChange={handlerChangeAddressDIS} placeholder="Ethereum Address" required />
-                <input className="form-control-sm" type="text" onChange={handlerChangeNameDIS} placeholder="Distributor Name" required />
+                <input className="form-control-sm" type="text" onChange={handlerChangeNameDIS} placeholder="Wholesaler Name" required />
                 <input className="form-control-sm" type="text" onChange={handlerChangePlaceDIS} placeholder="Based In" required />
                 <button className="btn btn-outline-success btn-sm" onSubmit={handlerSubmitDIS}>Register</button>
             </form>
@@ -273,10 +273,10 @@ function AssignRoles() {
                     })}
                 </tbody>
             </table>
-            <h4>Retailers:</h4>
+            <h4>Pharmacies:</h4>
             <form onSubmit={handlerSubmitRET}>
                 <input className="form-control-sm" type="text" onChange={handlerChangeAddressRET} placeholder="Ethereum Address" required />
-                <input className="form-control-sm" type="text" onChange={handlerChangeNameRET} placeholder="Retailer Name" required />
+                <input className="form-control-sm" type="text" onChange={handlerChangeNameRET} placeholder="Pharmacy Name" required />
                 <input className="form-control-sm" type="text" onChange={handlerChangePlaceRET} placeholder="Based In" required />
                 <button className="btn btn-outline-success btn-sm" onSubmit={handlerSubmitRET}>Register</button>
             </form>

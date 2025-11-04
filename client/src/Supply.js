@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useHistory } from "react-router-dom";
 import Web3 from "web3";
-import SupplyChainABI from "./artifacts/SupplyChain.json";
+import PharmaTraceABI from "./artifacts/PharmaTrace.json";
 
 function Supply() {
   const history = useHistory();
@@ -36,20 +36,20 @@ function Supply() {
     const account = accounts[0];
     setCurrentaccount(account);
     const networkId = await web3.eth.net.getId();
-    const networkData = SupplyChainABI.networks[networkId];
+    const networkData = PharmaTraceABI.networks[networkId];
     if (networkData) {
       const supplychain = new web3.eth.Contract(
-        SupplyChainABI.abi,
+        PharmaTraceABI.abi,
         networkData.address
       );
       setSupplyChain(supplychain);
       var i;
-      const medCtr = await supplychain.methods.medicineCtr().call();
+      const medCtr = await supplychain.methods.batchCtr().call();
       const med = {};
       const medStage = [];
       for (i = 0; i < medCtr; i++) {
-        med[i] = await supplychain.methods.MedicineStock(i + 1).call();
-        medStage[i] = await supplychain.methods.showStage(i + 1).call();
+        med[i] = await supplychain.methods.DrugBatches(i + 1).call();
+        medStage[i] = await supplychain.methods.getBatchStatus(i + 1).call();
       }
       setMED(med);
       setMedStage(medStage);
@@ -75,7 +75,7 @@ function Supply() {
     event.preventDefault();
     try {
       var reciept = await SupplyChain.methods
-        .RMSsupply(ID)
+        .sourceIngredients(ID)
         .send({ from: currentaccount });
       if (reciept) {
         loadBlockchaindata();
@@ -88,7 +88,7 @@ function Supply() {
     event.preventDefault();
     try {
       var reciept = await SupplyChain.methods
-        .Manufacturing(ID)
+        .produceBatch(ID)
         .send({ from: currentaccount });
       if (reciept) {
         loadBlockchaindata();
@@ -101,7 +101,7 @@ function Supply() {
     event.preventDefault();
     try {
       var reciept = await SupplyChain.methods
-        .Distribute(ID)
+        .shipToWholesaler(ID)
         .send({ from: currentaccount });
       if (reciept) {
         loadBlockchaindata();
@@ -114,7 +114,7 @@ function Supply() {
     event.preventDefault();
     try {
       var reciept = await SupplyChain.methods
-        .Retail(ID)
+        .shipToPharmacy(ID)
         .send({ from: currentaccount });
       if (reciept) {
         loadBlockchaindata();
@@ -127,7 +127,7 @@ function Supply() {
     event.preventDefault();
     try {
       var reciept = await SupplyChain.methods
-        .sold(ID)
+        .dispenseToPatient(ID)
         .send({ from: currentaccount });
       if (reciept) {
         loadBlockchaindata();
@@ -149,18 +149,18 @@ function Supply() {
         HOME
       </span>
       <h6>
-        <b>Supply Chain Flow:</b>
+        <b>Pharma Supply Chain Flow:</b>
       </h6>
       <p>
-        Goods Order -&gt; Raw Material Supplier -&gt; Manufacturer -&gt;
-        Distributor -&gt; Retailer -&gt; Consumer
+        Drug Batch Order -&gt; Ingredient Supplier -&gt; Pharmaceutical Lab -&gt;
+        Wholesaler -&gt; Pharmacy -&gt; Patient
       </p>
       <table className="table table-sm table-dark">
         <thead>
           <tr>
-            <th scope="col">Goods ID</th>
-            <th scope="col">Name</th>
-            <th scope="col">Description</th>
+            <th scope="col">Batch ID</th>
+            <th scope="col">Drug Name</th>
+            <th scope="col">Batch Description</th>
             <th scope="col">Current Processing Stage</th>
           </tr>
         </thead>
@@ -168,9 +168,9 @@ function Supply() {
           {Object.keys(MED).map(function (key) {
             return (
               <tr key={key}>
-                <td>{MED[key].id}</td>
-                <td>{MED[key].name}</td>
-                <td>{MED[key].description}</td>
+                <td>{MED[key].batchId}</td>
+                <td>{MED[key].drugName}</td>
+                <td>{MED[key].batchDescription}</td>
                 <td>{MedStage[key]}</td>
               </tr>
             );
@@ -186,7 +186,7 @@ function Supply() {
           className="form-control-sm"
           type="text"
           onChange={handlerChangeID}
-          placeholder="Enter Goods ID"
+          placeholder="Enter Batch ID"
           required
         />
         <button

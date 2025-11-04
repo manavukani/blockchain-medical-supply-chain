@@ -105,21 +105,21 @@ function Track() {
         <article className="col-4">
           <h3>
             <b>
-              <u>Goods:</u>
+              <u>Drug Batch:</u>
             </b>
           </h3>
           <span>
-            <b>Goods ID: </b>
-            {MED[ID].id}
+            <b>Batch ID: </b>
+            {MED[ID].batchId}
           </span>
           <br />
           <span>
-            <b>Name:</b> {MED[ID].name}
+            <b>Name:</b> {MED[ID].drugName}
           </span>
           <br />
           <span>
             <b>Description: </b>
-            {MED[ID].description}
+            {MED[ID].batchDescription}
           </span>
           <br />
           <span>
@@ -136,7 +136,7 @@ function Track() {
             </h4>
             <p>
               <b>Supplier ID: </b>
-              {RMS[MED[ID].RMSid].id}
+              {RMS[MED[ID].supplierId].id}
             </p>
             <p>
               <b>Name:</b> {RMS[MED[ID].RMSid].name}
@@ -153,7 +153,7 @@ function Track() {
             </h4>
             <p>
               <b>Manufacturer ID: </b>
-              {MAN[MED[ID].MANid].id}
+              {MAN[MED[ID].labId].id}
             </p>
             <p>
               <b>Name:</b> {MAN[MED[ID].MANid].name}
@@ -170,7 +170,7 @@ function Track() {
             </h4>
             <p>
               <b>Distributor ID: </b>
-              {DIS[MED[ID].DISid].id}
+              {DIS[MED[ID].wholesalerId].id}
             </p>
             <p>
               <b>Name:</b> {DIS[MED[ID].DISid].name}
@@ -187,7 +187,7 @@ function Track() {
             </h4>
             <p>
               <b>Retailer ID: </b>
-              {RET[MED[ID].RETid].id}
+              {RET[MED[ID].pharmacyId].id}
             </p>
             <p>
               <b>Name:</b> {RET[MED[ID].RETid].name}
@@ -349,11 +349,11 @@ function Track() {
         <article className="col-4">
           <h3>
             <b>
-              <u>Medicine:</u>
+              <u>Drug Batch:</u>
             </b>
           </h3>
           <span>
-            <b>Medicine ID: </b>
+            <b>Batch ID: </b>
             {MED[ID].id}
           </span>
           <br />
@@ -708,16 +708,16 @@ function Track() {
           {Object.keys(MED).map(function (key) {
             return (
               <tr key={key}>
-                <td>{MED[key].id}</td>
-                <td>{MED[key].name}</td>
-                <td>{MED[key].description}</td>
+                <td>{MED[key].batchId}</td>
+                <td>{MED[key].drugName}</td>
+                <td>{MED[key].batchDescription}</td>
                 <td>{MedStage[key]}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
-      <h5>Enter Goods ID to Track it</h5>
+      <h5>Enter Batch ID to Track it</h5>
 
       <form onSubmit={handlerSubmit}>
         <input

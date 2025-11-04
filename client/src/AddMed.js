@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useHistory } from "react-router-dom";
 import Web3 from "web3";
-import SupplyChainABI from "./artifacts/SupplyChain.json";
+import PharmaTraceABI from "./artifacts/PharmaTrace.json";
 
 function AddMed() {
   const history = useHistory();
@@ -38,20 +38,20 @@ function AddMed() {
     const account = accounts[0];
     setCurrentaccount(account);
     const networkId = await web3.eth.net.getId();
-    const networkData = SupplyChainABI.networks[networkId];
+    const networkData = PharmaTraceABI.networks[networkId];
     if (networkData) {
       const supplychain = new web3.eth.Contract(
-        SupplyChainABI.abi,
+        PharmaTraceABI.abi,
         networkData.address
       );
       setSupplyChain(supplychain);
       var i;
-      const medCtr = await supplychain.methods.medicineCtr().call();
+      const medCtr = await supplychain.methods.batchCtr().call();
       const med = {};
       const medStage = [];
       for (i = 0; i < medCtr; i++) {
-        med[i] = await supplychain.methods.MedicineStock(i + 1).call();
-        medStage[i] = await supplychain.methods.showStage(i + 1).call();
+        med[i] = await supplychain.methods.DrugBatches(i + 1).call();
+        medStage[i] = await supplychain.methods.getBatchStatus(i + 1).call();
       }
       setMED(med);
       setMedStage(medStage);
@@ -80,7 +80,7 @@ function AddMed() {
     event.preventDefault();
     try {
       var reciept = await SupplyChain.methods
-        .addMedicine(MedName, MedDes)
+        .createDrugBatch(MedName, MedDes)
         .send({ from: currentaccount });
       if (reciept) {
         loadBlockchaindata();
@@ -102,20 +102,20 @@ function AddMed() {
         HOME
       </span>
       <br />
-      <h5>Add Goods Order:</h5>
+      <h5>Add Drug Batch Order:</h5>
       <form onSubmit={handlerSubmitMED}>
         <input
           className="form-control-sm"
           type="text"
           onChange={handlerChangeNameMED}
-          placeholder="Goods Name"
+          placeholder="Drug Name"
           required
         />
         <input
           className="form-control-sm"
           type="text"
           onChange={handlerChangeDesMED}
-          placeholder="Goods Description"
+          placeholder="Batch Description"
           required
         />
         <button
@@ -126,13 +126,13 @@ function AddMed() {
         </button>
       </form>
       <br />
-      <h5>Ordered Goods:</h5>
+      <h5>Ordered Drug Batches:</h5>
       <table className="table table-bordered">
         <thead>
           <tr>
-            <th scope="col">ID</th>
-            <th scope="col">Name</th>
-            <th scope="col">Description</th>
+            <th scope="col">Batch ID</th>
+            <th scope="col">Drug Name</th>
+            <th scope="col">Batch Description</th>
             <th scope="col">Current Stage</th>
           </tr>
         </thead>
@@ -140,9 +140,9 @@ function AddMed() {
           {Object.keys(MED).map(function (key) {
             return (
               <tr key={key}>
-                <td>{MED[key].id}</td>
-                <td>{MED[key].name}</td>
-                <td>{MED[key].description}</td>
+                <td>{MED[key].batchId}</td>
+                <td>{MED[key].drugName}</td>
+                <td>{MED[key].batchDescription}</td>
                 <td>{MedStage[key]}</td>
               </tr>
             );
