@@ -178,8 +178,7 @@ function Supply() {
         </tbody>
       </table>
       <h5>
-        <b>Step 1: Supply Raw Materials</b>(Only a registered Raw Material
-        Supplier can perform this step):-
+        <b>Step 1: Supply Raw Materials</b>(Only a registered Ingredient Supplier can perform this step):-
       </h5>
       <form onSubmit={handlerSubmitRMSsupply}>
         <input
@@ -199,7 +198,7 @@ function Supply() {
       <hr />
       <br />
       <h5>
-        <b>Step 2: Manufacture</b>(Only a registered Manufacturer can perform
+        <b>Step 2: Manufacture</b>(Only a registered Pharmaceutical Lab can perform
         this step):-
       </h5>
       <form onSubmit={handlerSubmitManufacturing}>
@@ -207,7 +206,7 @@ function Supply() {
           className="form-control-sm"
           type="text"
           onChange={handlerChangeID}
-          placeholder="Enter Goods ID"
+          placeholder="Enter Batch ID"
           required
         />
         <button
@@ -220,7 +219,7 @@ function Supply() {
       <hr />
       <br />
       <h5>
-        <b>Step 3: Distribute</b>(Only a registered Distributor can perform this
+        <b>Step 3: Distribute</b>(Only a registered Wholesaler can perform this
         step):-
       </h5>
       <form onSubmit={handlerSubmitDistribute}>
@@ -241,7 +240,7 @@ function Supply() {
       <hr />
       <br />
       <h5>
-        <b>Step 4: Retail</b>(Only a registered Retailer can perform this
+        <b>Step 4: Retail</b>(Only a registered Pharmacy can perform this
         step):-
       </h5>
       <form onSubmit={handlerSubmitRetail}>
@@ -262,7 +261,7 @@ function Supply() {
       <hr />
       <br />
       <h5>
-        <b>Step 5: Mark as sold</b>(Only a registered Retailer can perform this
+        <b>Step 5: Mark as dispensed</b>(Only a registered Pharmacy can perform this
         step):-
       </h5>
       <form onSubmit={handlerSubmitSold}>

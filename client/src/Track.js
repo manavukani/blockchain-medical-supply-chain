@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useHistory } from "react-router-dom";
 import Web3 from "web3";
-import SupplyChainABI from "./artifacts/SupplyChain.json";
+import PharmaTraceABI from "./artifacts/PharmaTrace.json";
 
 function Track() {
   const history = useHistory();
@@ -46,45 +46,45 @@ function Track() {
     const account = accounts[0];
     setCurrentaccount(account);
     const networkId = await web3.eth.net.getId();
-    const networkData = SupplyChainABI.networks[networkId];
+    const networkData = PharmaTraceABI.networks[networkId];
     if (networkData) {
       const supplychain = new web3.eth.Contract(
-        SupplyChainABI.abi,
+        PharmaTraceABI.abi,
         networkData.address
       );
       setSupplyChain(supplychain);
       var i;
-      const medCtr = await supplychain.methods.medicineCtr().call();
+      const medCtr = await supplychain.methods.batchCtr().call();
       const med = {};
       const medStage = [];
       for (i = 0; i < medCtr; i++) {
-        med[i + 1] = await supplychain.methods.MedicineStock(i + 1).call();
-        medStage[i + 1] = await supplychain.methods.showStage(i + 1).call();
+        med[i + 1] = await supplychain.methods.DrugBatches(i + 1).call();
+        medStage[i + 1] = await supplychain.methods.getBatchStatus(i + 1).call();
       }
       setMED(med);
       setMedStage(medStage);
-      const rmsCtr = await supplychain.methods.rmsCtr().call();
+      const rmsCtr = await supplychain.methods.supplierCtr().call();
       const rms = {};
       for (i = 0; i < rmsCtr; i++) {
-        rms[i + 1] = await supplychain.methods.RMS(i + 1).call();
+        rms[i + 1] = await supplychain.methods.Suppliers(i + 1).call();
       }
       setRMS(rms);
-      const manCtr = await supplychain.methods.manCtr().call();
+      const manCtr = await supplychain.methods.labCtr().call();
       const man = {};
       for (i = 0; i < manCtr; i++) {
-        man[i + 1] = await supplychain.methods.MAN(i + 1).call();
+        man[i + 1] = await supplychain.methods.Labs(i + 1).call();
       }
       setMAN(man);
-      const disCtr = await supplychain.methods.disCtr().call();
+      const disCtr = await supplychain.methods.wholesalerCtr().call();
       const dis = {};
       for (i = 0; i < disCtr; i++) {
-        dis[i + 1] = await supplychain.methods.DIS(i + 1).call();
+        dis[i + 1] = await supplychain.methods.Wholesalers(i + 1).call();
       }
       setDIS(dis);
-      const retCtr = await supplychain.methods.retCtr().call();
+      const retCtr = await supplychain.methods.pharmacyCtr().call();
       const ret = {};
       for (i = 0; i < retCtr; i++) {
-        ret[i + 1] = await supplychain.methods.RET(i + 1).call();
+        ret[i + 1] = await supplychain.methods.Pharmacies(i + 1).call();
       }
       setRET(ret);
       setloader(false);
@@ -100,6 +100,131 @@ function Track() {
     );
   }
   if (TrackTillSold) {
+    return (
+      <div className="container-xl">
+        <article className="col-4">
+          <h3>
+            <b>
+              <u>Drug Batch:</u>
+            </b>
+          </h3>
+          <span>
+            <b>Batch ID: </b>
+            {MED[ID].batchId}
+          </span>
+          <br />
+          <span>
+            <b>Name:</b> {MED[ID].drugName}
+          </span>
+          <br />
+          <span>
+            <b>Description: </b>
+            {MED[ID].batchDescription}
+          </span>
+          <br />
+          <span>
+            <b>Current stage: </b>
+            {MedStage[ID]}
+          </span>
+        </article>
+        <hr />
+        <br />
+        <section className="row">
+          <article className="col-3">
+            <h4>
+              <u>Raw Materials Supplied by:</u>
+            </h4>
+            <p>
+              <b>Supplier ID: </b>
+              {RMS[MED[ID].supplierId].id}
+            </p>
+            <p>
+              <b>Name:</b> {RMS[MED[ID].supplierId].name}
+            </p>
+            <p>
+              <b>Place: </b>
+              {RMS[MED[ID].supplierId].place}
+            </p>
+          </article>
+          <span>&#10132;</span>
+          <article className="col-3">
+            <h4>
+              <u>Manufactured by:</u>
+            </h4>
+            <p>
+              <b>Manufacturer ID: </b>
+              {MAN[MED[ID].labId].id}
+            </p>
+            <p>
+              <b>Name:</b> {MAN[MED[ID].labId].name}
+            </p>
+            <p>
+              <b>Place: </b>
+              {MAN[MED[ID].labId].place}
+            </p>
+          </article>
+          <span>&#10132;</span>
+          <article className="col-3">
+            <h4>
+              <u>Distributed by:</u>
+            </h4>
+            <p>
+              <b>Distributor ID: </b>
+              {DIS[MED[ID].wholesalerId].id}
+            </p>
+            <p>
+              <b>Name:</b> {DIS[MED[ID].wholesalerId].name}
+            </p>
+            <p>
+              <b>Place: </b>
+              {DIS[MED[ID].wholesalerId].place}
+            </p>
+          </article>
+          <span>&#10132;</span>
+          <article className="col-3">
+            <h4>
+              <u>Retailed by:</u>
+            </h4>
+            <p>
+              <b>Retailer ID: </b>
+              {RET[MED[ID].pharmacyId].id}
+            </p>
+            <p>
+              <b>Name:</b> {RET[MED[ID].pharmacyId].name}
+            </p>
+            <p>
+              <b>Place: </b>
+              {RET[MED[ID].pharmacyId].place}
+            </p>
+          </article>
+          <span>&#10132;</span>
+          <article className="col-3">
+            <h4>
+              <u>Sold</u>
+            </h4>
+          </article>
+        </section>
+        <button
+          onClick={() => {
+            showTrackTillSold(false);
+          }}
+          className="btn btn-outline-success btn-sm"
+        >
+          Track Another Item
+        </button>
+        <span
+          onClick={() => {
+            history.push("/");
+          }}
+          className="btn btn-outline-danger btn-sm"
+        >
+          {" "}
+          HOME
+        </span>
+      </div>
+    );
+  }
+  if (TrackTillRetail) {
     return (
       <div className="container-xl">
         <article className="col-4">
@@ -197,131 +322,6 @@ function Track() {
               {RET[MED[ID].RETid].place}
             </p>
           </article>
-          <span>&#10132;</span>
-          <article className="col-3">
-            <h4>
-              <u>Sold</u>
-            </h4>
-          </article>
-        </section>
-        <button
-          onClick={() => {
-            showTrackTillSold(false);
-          }}
-          className="btn btn-outline-success btn-sm"
-        >
-          Track Another Item
-        </button>
-        <span
-          onClick={() => {
-            history.push("/");
-          }}
-          className="btn btn-outline-danger btn-sm"
-        >
-          {" "}
-          HOME
-        </span>
-      </div>
-    );
-  }
-  if (TrackTillRetail) {
-    return (
-      <div className="container-xl">
-        <article className="col-4">
-          <h3>
-            <b>
-              <u>Goods:</u>
-            </b>
-          </h3>
-          <span>
-            <b>Goods ID: </b>
-            {MED[ID].id}
-          </span>
-          <br />
-          <span>
-            <b>Name:</b> {MED[ID].name}
-          </span>
-          <br />
-          <span>
-            <b>Description: </b>
-            {MED[ID].description}
-          </span>
-          <br />
-          <span>
-            <b>Current stage: </b>
-            {MedStage[ID]}
-          </span>
-        </article>
-        <hr />
-        <br />
-        <section className="row">
-          <article className="col-3">
-            <h4>
-              <u>Raw Materials Supplied by:</u>
-            </h4>
-            <p>
-              <b>Supplier ID: </b>
-              {RMS[MED[ID].RMSid].id}
-            </p>
-            <p>
-              <b>Name:</b> {RMS[MED[ID].RMSid].name}
-            </p>
-            <p>
-              <b>Place: </b>
-              {RMS[MED[ID].RMSid].place}
-            </p>
-          </article>
-          <span>&#10132;</span>
-          <article className="col-3">
-            <h4>
-              <u>Manufactured by:</u>
-            </h4>
-            <p>
-              <b>Manufacturer ID: </b>
-              {MAN[MED[ID].MANid].id}
-            </p>
-            <p>
-              <b>Name:</b> {MAN[MED[ID].MANid].name}
-            </p>
-            <p>
-              <b>Place: </b>
-              {MAN[MED[ID].MANid].place}
-            </p>
-          </article>
-          <span>&#10132;</span>
-          <article className="col-3">
-            <h4>
-              <u>Distributed by:</u>
-            </h4>
-            <p>
-              <b>Distributor ID: </b>
-              {DIS[MED[ID].DISid].id}
-            </p>
-            <p>
-              <b>Name:</b> {DIS[MED[ID].DISid].name}
-            </p>
-            <p>
-              <b>Place: </b>
-              {DIS[MED[ID].DISid].place}
-            </p>
-          </article>
-          <span>&#10132;</span>
-          <article className="col-3">
-            <h4>
-              <u>Retailed by:</u>
-            </h4>
-            <p>
-              <b>Retailer ID: </b>
-              {RET[MED[ID].RETid].id}
-            </p>
-            <p>
-              <b>Name:</b> {RET[MED[ID].RETid].name}
-            </p>
-            <p>
-              <b>Place: </b>
-              {RET[MED[ID].RETid].place}
-            </p>
-          </article>
         </section>
         <button
           onClick={() => {
@@ -354,16 +354,16 @@ function Track() {
           </h3>
           <span>
             <b>Batch ID: </b>
-            {MED[ID].id}
+            {MED[ID].batchId}
           </span>
           <br />
           <span>
-            <b>Name:</b> {MED[ID].name}
+            <b>Name:</b> {MED[ID].drugName}
           </span>
           <br />
           <span>
             <b>Description: </b>
-            {MED[ID].description}
+            {MED[ID].batchDescription}
           </span>
           <br />
           <span>
@@ -451,21 +451,21 @@ function Track() {
         <article className="col-4">
           <h3>
             <b>
-              <u>Goods:</u>
+              <u>Drug Batch:</u>
             </b>
           </h3>
           <span>
-            <b>Goods ID: </b>
-            {MED[ID].id}
+            <b>Batch ID: </b>
+            {MED[ID].batchId}
           </span>
           <br />
           <span>
-            <b>Name:</b> {MED[ID].name}
+            <b>Name:</b> {MED[ID].drugName}
           </span>
           <br />
           <span>
             <b>Description: </b>
-            {MED[ID].description}
+            {MED[ID].batchDescription}
           </span>
           <br />
           <span>
@@ -536,11 +536,11 @@ function Track() {
         <article className="col-4">
           <h3>
             <b>
-              <u>Goods:</u>
+              <u>Drug Batch:</u>
             </b>
           </h3>
           <span>
-            <b>Goods ID: </b>
+            <b>Batch ID: </b>
             {MED[ID].id}
           </span>
           <br />
@@ -627,7 +627,7 @@ function Track() {
           </span>
           <hr />
           <br />
-          <h5>Goods Not Yet Processed...</h5>
+          <h5>Batch Not Yet Processed...</h5>
           <button
             onClick={() => {
               showTrackTillOrdered(false);
@@ -666,15 +666,15 @@ function Track() {
   };
   const handlerSubmit = async (event) => {
     event.preventDefault();
-    var ctr = await SupplyChain.methods.medicineCtr().call();
-    if (!(ID > 0 && ID <= ctr)) alert("Invalid Medicine ID!!!");
+    var ctr = await SupplyChain.methods.batchCtr().call();
+    if (!(ID > 0 && ID <= ctr)) alert("Invalid Batch ID!!!");
     else {
       // eslint-disable-next-line
-      if (MED[ID].stage == 5) showTrackTillSold(true);
+      if (MED[ID].status == 5) showTrackTillSold(true);
       // eslint-disable-next-line
-      else if (MED[ID].stage == 4) showTrackTillRetail(true);
+      else if (MED[ID].status == 4) showTrackTillRetail(true);
       // eslint-disable-next-line
-      else if (MED[ID].stage == 3) showTrackTillDistribution(true);
+      else if (MED[ID].status == 3) showTrackTillDistribution(true);
       // eslint-disable-next-line
       else if (MED[ID].stage == 2) showTrackTillManufacture(true);
       // eslint-disable-next-line
@@ -698,9 +698,9 @@ function Track() {
       <table className="table table-sm table-bordered">
         <thead>
           <tr>
-            <th scope="col">Goods ID</th>
-            <th scope="col">Name</th>
-            <th scope="col">Description</th>
+            <th scope="col">Batch ID</th>
+            <th scope="col">Drug Name</th>
+            <th scope="col">Batch Description</th>
             <th scope="col">Current Processing Stage</th>
           </tr>
         </thead>
@@ -724,7 +724,7 @@ function Track() {
           className="form-control-sm"
           type="text"
           onChange={handlerChangeID}
-          placeholder="Enter Goods ID"
+          placeholder="Enter Batch ID"
           required
         />
         <button

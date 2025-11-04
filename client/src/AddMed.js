@@ -50,8 +50,8 @@ function AddMed() {
       const med = {};
       const medStage = [];
       for (i = 0; i < medCtr; i++) {
-        med[i] = await supplychain.methods.DrugBatches(i + 1).call();
-        medStage[i] = await supplychain.methods.getBatchStatus(i + 1).call();
+        med[i + 1] = await supplychain.methods.DrugBatches(i + 1).call();
+        medStage[i + 1] = await supplychain.methods.getBatchStatus(i + 1).call();
       }
       setMED(med);
       setMedStage(medStage);
@@ -86,7 +86,8 @@ function AddMed() {
         loadBlockchaindata();
       }
     } catch (err) {
-      alert("An error occured!!!");
+      console.error(err);
+      alert("An error occurred! Check the console for details.");
     }
   };
   return (
