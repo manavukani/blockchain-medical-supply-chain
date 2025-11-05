@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { useHistory } from "react-router-dom";
 import Web3 from "web3";
 import PharmaTraceABI from "./artifacts/PharmaTrace.json";
 
 function AddMed() {
-  const history = useHistory();
   useEffect(() => {
     loadWeb3();
     loadBlockchaindata();
