@@ -19,6 +19,13 @@ The application consists of a Solidity smart contract and a React-based frontend
 - **Supply Chain Management**: Registered participants can process and advance batches through the supply chain.
 - **Tracking**: Anyone can track the journey of a drug batch to verify its history.
 
+<img width="1452" height="913" alt="image" src="https://github.com/user-attachments/assets/fc4e018c-c9db-4d27-9deb-d55f170a5c53" />
+
+<img width="1510" height="907" alt="image" src="https://github.com/user-attachments/assets/27f14b7c-656c-4918-81a3-cb625144d5d8" />
+
+<img width="1543" height="807" alt="image" src="https://github.com/user-attachments/assets/460177ae-6056-448a-ad25-6c18f1d4a4f8" />
+
+
 ## Getting Started
 
 Follow these instructions to set up and run the project locally.
@@ -94,3 +101,5 @@ cd blockchain-medical-supply-chain
     - **Chain ID**: The `NETWORK ID` from Ganache (e.g., `1337`)
 
 2.  **Import Accounts**: In Ganache, copy the private key for the accounts you want to use (e.g., the contract owner, a supplier). In MetaMask, go to `Import account` and paste the private key.
+
+
